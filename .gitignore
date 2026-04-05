@@ -12,6 +12,7 @@
 .swiftpm/
 migrate_working_dir/
 
+**lib/core/utils/backend_endpoint.dart
 # IntelliJ related
 *.iml
 *.ipr
