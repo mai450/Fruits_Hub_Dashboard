@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
@@ -19,9 +20,11 @@ class GetRevenueCubit extends Cubit<GetRevenueState> {
       order.fold((l) {
         emit(GetRevenueFailure(message: l.message));
       }, (r) {
+        log("Orders Count = ${r.length}");
         final totalRevenue = r
             .where((e) => e.status.arabicName == 'تم التسليم')
             .fold<double>(0, (sum, e) => sum + e.price);
+        log("Revenue = $totalRevenue");
 
         emit(GetRevenueSuccess(revenue: totalRevenue));
       });

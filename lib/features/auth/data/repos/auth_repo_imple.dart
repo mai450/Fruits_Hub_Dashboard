@@ -91,17 +91,18 @@ class AuthRepoImple extends AuthRepo {
   }
 
   @override
-  Future<Either<Failure, List<UserEntity>>> getAllUsers() async {
+  Stream<Either<Failure, List<UserEntity>>> getAllUsers() async* {
     try {
-      var data =
-          await dataBaseServices.getData(path: BackendEndpoint.getUserData);
-      List<UserEntity> users = (data as List<dynamic>)
-          .map<UserEntity>((e) => UserModel.formJson(e).toEntity())
-          .toList();
-      return right(users);
+      await for (var data
+          in dataBaseServices.streamData(path: BackendEndpoint.getUserData)) {
+        List<UserEntity> users = (data as List<dynamic>)
+            .map<UserEntity>((e) => UserModel.formJson(e).toEntity())
+            .toList();
+        yield right(users);
+      }
     } catch (e) {
       log('Error in AuthRepoImple.getAllUsers : ${e.toString()}');
-      return left(ServerFailure('لقد حدث خطأ ما. يرجى المحاولة مرة أخرى.'));
+      yield left(ServerFailure('لقد حدث خطأ ما. يرجى المحاولة مرة أخرى.'));
     }
   }
 

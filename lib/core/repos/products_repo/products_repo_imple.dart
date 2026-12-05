@@ -32,40 +32,43 @@ class ProductsRepoImple implements ProductsRepo {
   }
 
   @override
-  Future<Either<Failure, List<ProductEntity>>> getProducts() async {
+  Stream<Either<Failure, List<ProductEntity>>> getProducts() async* {
     try {
-      var data = await databaseServices.getData(
+      await for (var (data as List<Map<String, dynamic>>)
+          in databaseServices.streamData(
         path: BackendEndpoint.getProducts,
-      ) as List<Map<String, dynamic>>;
-      List<ProductEntity> products =
-          data.map((e) => ProductModel.fromJson(e).toEntity()).toList();
-      return right(products);
+      )) {
+        List<ProductEntity> products =
+            data.map((e) => ProductModel.fromJson(e).toEntity()).toList();
+        yield right(products);
+      }
     } catch (e) {
-      return left(ServerFailure(
+      yield left(ServerFailure(
           'لقد حدث خطأ ما اثناء جلب المنتجات. يرجى المحاولة مرة أخرى.'));
     }
   }
 
-  @override
-  Future<Either<Failure, List<ProductEntity>>> getBestSellingProducts() async {
-    try {
-      var data = await databaseServices.getData(
-        path: BackendEndpoint.getProducts,
-        query: {
-          'limit': 10,
-          'orderBy': 'sellingCount',
-          'descending': true,
-        },
-      ) as List<Map<String, dynamic>>;
-      List<ProductEntity> products =
-          data.map((e) => ProductModel.fromJson(e).toEntity()).toList();
-      return right(products);
-    } catch (e) {
-      log(e.toString());
-      return left(ServerFailure(
-          'لقد حدث خطأ ما اثناء جلب المنتجات. يرجى المحاولة مرة أخرى.'));
-    }
-  }
+  // @override
+  // Stream<Either<Failure, List<ProductEntity>>> getBestSellingProducts() async* {
+  //   try {
+  //     await for (var data in databaseServices.streamData(
+  //       path: BackendEndpoint.getProducts,
+  //       query: {
+  //         'limit': 10,
+  //         'orderBy': 'sellingCount',
+  //         'descending': true,
+  //       },
+  //     )) {
+  //       List<ProductEntity> products =
+  //           data.map((e) => ProductModel.fromJson(e).toEntity()).toList();
+  //       yield right(products);
+  //     }
+  //   } catch (e) {
+  //     log(e.toString());
+  //     yield left(ServerFailure(
+  //         'لقد حدث خطأ ما اثناء جلب المنتجات. يرجى المحاولة مرة أخرى.'));
+  //   }
+  // }
 
   @override
   Future<Either<Failure, void>> updateProduct(

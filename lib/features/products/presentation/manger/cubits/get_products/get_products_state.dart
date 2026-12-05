@@ -19,6 +19,11 @@ class GetProductsSuccess extends GetProductsState {
     required this.products,
     required this.bestSellingProducts,
   });
+  @override
+  List<Object> get props => [
+        products,
+        bestSellingProducts,
+      ];
 }
 
 final class GetProductsFailure extends GetProductsState {

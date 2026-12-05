@@ -231,8 +231,6 @@ class _AddProductFormState extends State<AddProductForm> {
                           context
                               .read<AddProductCubit>()
                               .addProduct(addProductInputEntity);
-
-                          Navigator.pop(context);
                         } else {
                           autovalidateMode = AutovalidateMode.always;
                           setState(() {});

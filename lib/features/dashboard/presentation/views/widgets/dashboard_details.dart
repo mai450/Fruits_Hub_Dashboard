@@ -25,15 +25,33 @@ class DashBoardDetails extends StatelessWidget {
                 number: state.revenue.toString(),
               );
             }
-            return Container();
+            return DashBoardContainer(
+              text: 'إجمالي الإيرادات',
+              icon: Icons.monetization_on_outlined,
+              number: '0',
+            );
           },
         ),
         SizedBox(width: 20),
-        DashBoardContainer(
-          text: 'عدد المنتجات',
-          icon: Icons.store,
-          number: context.watch<GetProductsCubit>().productsLenght.toString(),
+        BlocBuilder<GetProductsCubit, GetProductsState>(
+          builder: (context, state) {
+            if (state is GetProductsSuccess) {
+              return DashBoardContainer(
+                text: 'عدد المنتجات',
+                icon: Icons.store,
+                number: state.products.length.toString(),
+              );
+            }
+
+            return const DashBoardContainer(
+                text: 'عدد المنتجات', icon: Icons.store, number: '0');
+          },
         ),
+        // DashBoardContainer(
+        //   text: 'عدد المنتجات',
+        //   icon: Icons.store,
+        //   number: context.watch<GetProductsCubit>().productsLenght.toString(),
+        // ),
         SizedBox(width: 20),
         DashBoardContainer(
           text: 'عدد الطلبات',
@@ -41,11 +59,31 @@ class DashBoardDetails extends StatelessWidget {
           number: context.watch<GetOrdersCubit>().orderLenght.toString(),
         ),
         SizedBox(width: 20),
-        DashBoardContainer(
-          text: 'عدد المستخدمين',
-          icon: Icons.person,
-          number: context.watch<GetAllUsersDataCubit>().usersCount.toString(),
-        ),
+        // DashBoardContainer(
+        //   text: 'عدد المستخدمين',
+        //   icon: Icons.person,
+        //   number: context.watch<GetAllUsersDataCubit>().usersCount.toString(),
+        // ),
+        BlocBuilder<GetAllUsersDataCubit, GetAllUsersDataState>(
+          builder: (context, state) {
+            if (state is GetUserDataSuccess) {
+              final count =
+                  state.users.where((u) => u.userName != 'admin').length;
+
+              return DashBoardContainer(
+                text: 'عدد المستخدمين',
+                icon: Icons.person,
+                number: count.toString(),
+              );
+            }
+
+            return const DashBoardContainer(
+              text: 'عدد المستخدمين',
+              icon: Icons.person,
+              number: '0',
+            );
+          },
+        )
       ],
     );
   }

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruits_hub_dashboard/core/utils/app_colors.dart';
@@ -43,6 +45,7 @@ class BestSellingBlocBuilder extends StatelessWidget {
                 );
               });
         } else if (state is GetProductsFailure) {
+          log(state.message);
           return Text(state.message);
         } else {
           return const SizedBox();

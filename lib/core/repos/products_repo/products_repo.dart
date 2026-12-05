@@ -4,8 +4,8 @@ import '../../errors/failures.dart';
 
 abstract class ProductsRepo {
   Future<Either<Failure, void>> addProduct(ProductEntity addProductInputEntity);
-  Future<Either<Failure, List<ProductEntity>>> getProducts();
-  Future<Either<Failure, List<ProductEntity>>> getBestSellingProducts();
+  Stream<Either<Failure, List<ProductEntity>>> getProducts();
+  // Stream<Either<Failure, List<ProductEntity>>> getBestSellingProducts();
   Future<Either<Failure, void>> updateProduct(
       {required ProductEntity product, required String id});
 

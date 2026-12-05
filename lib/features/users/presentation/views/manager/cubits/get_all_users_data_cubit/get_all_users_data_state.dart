@@ -18,5 +18,8 @@ final class GetUserDataFailure extends GetAllUsersDataState {
 
 final class GetUserDataSuccess extends GetAllUsersDataState {
   final List<UserEntity> users;
-  const GetUserDataSuccess({required this.users});
+  final int usersCount;
+  const GetUserDataSuccess({required this.users, required this.usersCount});
+  @override
+  List<Object> get props => [users, usersCount];
 }

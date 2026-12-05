@@ -16,6 +16,7 @@ class AddProductViewBodyBlocConsumer extends StatelessWidget {
       listener: (context, state) {
         if (state is AddProductSuccess) {
           buildSnakBar(context, 'تم اضافة المنتج بنجاح');
+          Navigator.pop(context);
         } else if (state is AddProductFailure) {
           buildSnakBar(context, state.message);
         }

@@ -34,7 +34,8 @@ class HomeView extends StatelessWidget {
                 GetOrdersCubit(getIt.get<OrdersRepo>())..getOrders(),
           ),
           BlocProvider(
-            create: (context) => GetRevenueCubit(getIt.get<OrdersRepo>()),
+            create: (context) =>
+                GetRevenueCubit(getIt.get<OrdersRepo>())..getRevenus(),
           ),
           BlocProvider(
             create: (context) => SignOutCubit(getIt.get<AuthRepo>()),
